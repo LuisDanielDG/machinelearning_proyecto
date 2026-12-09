@@ -1,4 +1,4 @@
-$def with (mensaje, nombre, filas, columnas, resumen, registros, error)
+$def with (mensaje, nombre, filas, columnas, resumen, registros, graficas, error)
 $var mensaje: $mensaje
 <section>
     <h2>Explorar datos</h2>
@@ -56,4 +56,16 @@ $var mensaje: $mensaje
                 </tbody>
             </table>
         </div>
+        <h3>Gráficas exploratorias</h3>
+        $if graficas:
+            <div>
+                $for grafica in graficas:
+                    <figure>
+                        <figcaption>$grafica['titulo']</figcaption>
+                        <img src="/$grafica['ruta']" alt="$grafica['titulo']" style="max-width: 100%; height: auto;">
+                    </figure>
+            </div>
+        $else:
+            <p>No hay columnas numéricas para graficar.</p>
+        <p><a href="/preprocesar">Continuar a preprocesamiento</a></p>
 </section>

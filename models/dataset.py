@@ -4,6 +4,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+from matplotlib import pyplot as plt
 
 
 ERROR_CSV = "Error al leer el archivo CSV. Verifique el formato y la codificación"
@@ -130,3 +133,33 @@ def primeros_registros(df: pd.DataFrame) -> Tuple[Optional[Dict], Optional[str]]
         return None, "Error al obtener los primeros registros"
     except Exception:
         return None, "Error al obtener los primeros registros"
+
+
+def generar_histogramas(df: pd.DataFrame) -> Tuple[Optional[List[str]], Optional[str]]:
+    try:
+        carpeta = Path("static") / "graficas"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        rutas = []
+        for columna in df.columns:
+            if len(rutas) >= 6:
+                break
+            if not pd.api.types.is_numeric_dtype(df[columna]):
+                continue
+            datos = df[columna]
+            if datos.dtype == bool:
+                datos = datos.astype(int)
+            plt.figure()
+            datos.hist()
+            plt.title(str(columna))
+            plt.xlabel(str(columna))
+            plt.ylabel("Frecuencia")
+            fecha = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+            ruta = carpeta / f"histograma_{fecha}_{len(rutas)}.png"
+            plt.savefig(ruta)
+            plt.close()
+            rutas.append(ruta.as_posix())
+        return rutas, None
+    except (ValueError, KeyError, TypeError):
+        return None, "Error al generar los histogramas"
+    except Exception:
+        return None, "Error al generar los histogramas"
