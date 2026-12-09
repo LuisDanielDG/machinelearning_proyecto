@@ -15,7 +15,7 @@ El código debe verse como el de un estudiante principiante, parecido al script 
 - **Sin comentarios y sin docstrings** (el PDF no pide documentación).
 - **Tipado simple** con el módulo `typing` en parámetros y valor de retorno de las funciones (`Optional`, `List`, `Dict`, `Tuple`). No anotar variables sueltas.
 - **`try/except` en cada módulo** donde se lea un archivo, se use pandas o sklearn, o se reciba entrada del usuario. Capturar los errores comunes (`pd.errors.EmptyDataError`, `UnicodeDecodeError`, `ValueError`, `KeyError`) y al final `Exception`.
-- Las funciones de la carpeta `modelo/` **no lanzan errores hacia afuera**: devuelven una tupla `(resultado, error)` donde `error` es `None` si todo salió bien, o un texto en español si falló.
+- Las funciones de la carpeta `models/` **no lanzan errores hacia afuera**: devuelven una tupla `(resultado, error)` donde `error` es `None` si todo salió bien, o un texto en español si falló.
 - **Evitar**: decoradores, lambdas, comprensiones anidadas, generadores, dataclasses, herencia, async, patrones de diseño, librerías extra, abstracciones "por si acaso". Si algo se puede hacer con un `for` simple, usa el `for`.
 - Funciones y archivos cortos. Si un archivo pasa de ~120 líneas, divídelo por responsabilidad.
 
@@ -32,19 +32,19 @@ app.py
 requirements.txt
 README.md
 .gitignore
-controladores/
+controllers/
     cargar_csv.py
     explorar_datos.py
     preprocesar.py
     entrenar.py
     predecir.py
-modelo/
+models/
     dataset.py
     preprocesamiento.py
     entrenamiento.py
     prediccion.py
     etapas.py
-vistas/
+views/
     template.html
     cargar_csv.html
     explorar_datos.html
@@ -61,14 +61,14 @@ datos_prueba/     (CSV para probar)
 pruebas/          (scripts de prueba simples)
 ```
 
-- **Modelo (M)**: lógica de datos y de ML en `modelo/`. No conoce web.py.
-- **Vista (V)**: solo HTML con lo mínimo de lógica (`$for`, `$if`) en `vistas/`.
-- **Controlador (C)**: clases de web.py en `controladores/`, una por responsabilidad. Reciben la petición, llaman al modelo y renderizan la vista. No contienen lógica de pandas/sklearn pesada.
+- **Model (M)**: lógica de datos y de ML en `models/`. No conoce web.py.
+- **View (V)**: solo HTML con lo mínimo de lógica (`$for`, `$if`) en `views/`.
+- **Controller (C)**: clases de web.py en `controllers/`, una por responsabilidad. Reciben la petición, llaman a los models y renderizan la view. No contienen lógica de pandas/sklearn pesada.
 - Las carpetas `static/csv`, `static/modelos`, `static/graficas` y `sessions` se mantienen en git con un archivo `.gitkeep`; su contenido se ignora en `.gitignore`.
 
 ## 4. Rutas
 
-| Ruta | Controlador | Notas |
+| Ruta | Controller | Notas |
 |---|---|---|
 | `/` | redirige | a `/cargar_csv` |
 | `/cargar_csv` | `cargar_csv.py` | RF01 |
@@ -79,7 +79,7 @@ pruebas/          (scripts de prueba simples)
 
 ## 5. Estado de la sesión (RNT01)
 
-Se usa `web.session.Session` con `DiskStore('sessions')`, accesible en los controladores con `web.ctx.session` (se asigna con un `loadhook` en `app.py`). Hay que usar el patrón de `web.config._session` para que el modo debug/reloader no cree la sesión dos veces.
+Se usa `web.session.Session` con `DiskStore('sessions')`, accesible en los controllers con `web.ctx.session` (se asigna con un `loadhook` en `app.py`). Hay que usar el patrón de `web.config._session` para que el modo debug/reloader no cree la sesión dos veces.
 
 > Nota: el PDF dice que el estado debe "persistir en un dataset"; es un error de redacción y aquí se interpreta como **sesión de trabajo**.
 
@@ -106,7 +106,7 @@ Al subir un CSV nuevo se **reinicia todo** menos `mensaje`.
 - `explorar_datos` y `preprocesar` requieren `ruta_csv`.
 - `entrenar` requiere `columnas_x`, `columna_y` y transformador guardado.
 - `predecir` requiere `ruta_modelo`.
-- Si falta algo, se redirige a la etapa anterior con un `mensaje` claro. La lógica va en `modelo/etapas.py` (una función simple que devuelve la ruta destino o `None`).
+- Si falta algo, se redirige a la etapa anterior con un `mensaje` claro. La lógica va en `models/etapas.py` (una función simple que devuelve la ruta destino o `None`).
 
 ## 6. Requerimientos por módulo
 
@@ -167,7 +167,7 @@ Validaciones:
 
 **web.py**
 - En las plantillas, la primera línea es `$def with (...)`. Para imprimir HTML sin escapar se usa `$:`; para imprimir texto escapado, `$`. Un `$` literal se escribe `$$`.
-- Plantilla maestra: `web.template.render("vistas", base="template")`; `template.html` empieza con `$def with (content)` y pone `$:content`.
+- Plantilla maestra: `web.template.render("views", base="template")`; `template.html` empieza con `$def with (content)` y pone `$:content`.
 - Archivos subidos: `web.input(archivo={})` → `archivo.filename` y `archivo.value`. Listas de checkboxes: `web.input(columnas_x=[])`.
 - Redirigir: `raise web.seeother("/ruta")`.
 - Sesión en modo debug: crear la sesión solo si `web.config.get("_session")` es `None`.
@@ -204,7 +204,7 @@ En `datos_prueba/`:
 - No agregar funciones que el PDF no pide (login, base de datos, APIs, otros algoritmos).
 - No cambiar los mensajes exactos del PDF.
 - No usar `print` de depuración en el código final.
-- No meter lógica de pandas/sklearn en los controladores ni HTML en el modelo.
+- No meter lógica de pandas/sklearn en los controllers ni HTML en los models.
 - No dejar rutas de archivos fijas en el código (usar la sesión).
 - No subir al repositorio CSV ni `.pkl` generados, ni la carpeta `sessions/`.
 - No embellecer la interfaz: simple y funcional.

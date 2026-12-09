@@ -1,9 +1,29 @@
+from datetime import datetime
+from ntpath import basename
+from pathlib import Path
 from typing import Optional, Tuple
 
 import pandas as pd
 
 
 ERROR_CSV = "Error al leer el archivo CSV. Verifique el formato y la codificación"
+
+
+def guardar_archivo(nombre_original: str, contenido: bytes) -> Tuple[Optional[str], Optional[str]]:
+    try:
+        nombre = basename(nombre_original)
+        valido, error = validar_extension(nombre)
+        if not valido:
+            return None, error
+        fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
+        ruta = Path("static") / "csv" / f"{fecha}_{nombre}"
+        with ruta.open("xb") as archivo:
+            archivo.write(contenido)
+        return ruta.as_posix(), None
+    except (ValueError, OSError):
+        return None, "Error al guardar el archivo CSV"
+    except Exception:
+        return None, "Error al guardar el archivo CSV"
 
 
 def validar_extension(nombre: str) -> Tuple[bool, Optional[str]]:
