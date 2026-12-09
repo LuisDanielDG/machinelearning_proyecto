@@ -1,7 +1,7 @@
 from datetime import datetime
 from ntpath import basename
 from pathlib import Path
-from typing import Optional, Tuple
+from typing import Dict, List, Optional, Tuple
 
 import pandas as pd
 
@@ -74,3 +74,37 @@ def detectar_y_leer(ruta: str) -> Tuple[Optional[pd.DataFrame], Optional[str], O
         return None, None, ERROR_CSV
     except Exception:
         return None, None, ERROR_CSV
+
+
+def resumen_estadistico(df: pd.DataFrame) -> Tuple[Optional[List[Dict]], Optional[str]]:
+    try:
+        resultado = []
+        for columna in df.columns:
+            datos = df[columna]
+            modas = datos.mode()
+            moda = "-"
+            if not modas.empty:
+                moda = modas.iloc[0]
+                if pd.api.types.is_numeric_dtype(datos):
+                    moda = round(moda, 2)
+            resumen = {
+                "columna": columna,
+                "tipo": str(datos.dtype),
+                "no_nulos": int(datos.count()),
+                "media": "-",
+                "desviacion": "-",
+                "minimo": "-",
+                "maximo": "-",
+                "moda": moda,
+            }
+            if pd.api.types.is_numeric_dtype(datos):
+                resumen["media"] = round(datos.mean(), 2)
+                resumen["desviacion"] = round(datos.std(), 2)
+                resumen["minimo"] = round(datos.min(), 2)
+                resumen["maximo"] = round(datos.max(), 2)
+            resultado.append(resumen)
+        return resultado, None
+    except (ValueError, KeyError):
+        return None, "Error al calcular el resumen estadístico"
+    except Exception:
+        return None, "Error al calcular el resumen estadístico"
