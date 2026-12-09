@@ -1,23 +1,54 @@
-$def with (mensaje, campos, error)
+$def with (mensaje, campos, resultado, tipo_modelo, error)
 $var mensaje: $mensaje
 <section>
     <h2>Predecir</h2>
-    $if error:
+    $if error and not campos:
         <p class="error" role="alert">$error</p>
         <p><a href="/entrenar">Volver a entrenar</a></p>
     $else:
+        $if resultado:
+            <section>
+                <h3>Resultado</h3>
+                $if tipo_modelo == "logistica":
+                    <p class="exito">Clase predicha: $resultado['prediccion']</p>
+                    <p class="exito">Probabilidad: $round(resultado['probabilidad'], 4)</p>
+                    <div class="tabla-contenedor">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Clase</th>
+                                    <th>Probabilidad</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                $for clase, probabilidad in resultado['probabilidades'].items():
+                                    <tr>
+                                        <td>$clase</td>
+                                        <td>$round(probabilidad, 4)</td>
+                                    </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                $else:
+                    <p class="exito">Valor estimado: $round(resultado['prediccion'], 4)</p>
+            </section>
+        $if error:
+            <p class="error" role="alert">$error</p>
         <form action="/predecir" method="post">
             <fieldset>
                 <legend>Valores de las variables</legend>
                 $for campo in campos:
                     $if campo['tipo'] == "numero":
                         <label for="$campo['nombre']">$campo['nombre']</label>
-                        <input type="number" step="any" id="$campo['nombre']" name="$campo['nombre']">
+                        <input type="number" step="any" id="$campo['nombre']" name="$campo['nombre']" value="$campo['valor']">
                     $else:
                         <label for="$campo['nombre']">$campo['nombre']</label>
                         <select id="$campo['nombre']" name="$campo['nombre']">
                             $for opcion in campo['opciones']:
-                                <option value="$opcion">$opcion</option>
+                                $if str(opcion) == campo['valor']:
+                                    <option value="$opcion" selected>$opcion</option>
+                                $else:
+                                    <option value="$opcion">$opcion</option>
                         </select>
             </fieldset>
             <button type="submit">Predecir</button>
