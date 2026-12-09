@@ -9,7 +9,15 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression, LogisticRegression
-from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    accuracy_score,
+    f1_score,
+    mean_squared_error,
+    precision_score,
+    r2_score,
+    recall_score,
+)
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -105,3 +113,31 @@ def evaluar_regresion(pipeline: Pipeline, X_test: pd.DataFrame, y_test: pd.Serie
         return None, "Error al evaluar el modelo de regresión"
     except Exception:
         return None, "Error al evaluar el modelo de regresión"
+
+
+def evaluar_clasificacion(pipeline: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> Tuple[Optional[Dict[str, object]], Optional[str]]:
+    try:
+        y_pred = pipeline.predict(X_test)
+        accuracy = accuracy_score(y_test, y_pred)
+        precision = precision_score(y_test, y_pred, average="weighted", zero_division=0)
+        recall = recall_score(y_test, y_pred, average="weighted", zero_division=0)
+        f1 = f1_score(y_test, y_pred, average="weighted", zero_division=0)
+        carpeta = Path("static") / "graficas"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        fecha = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        ruta = carpeta / f"matriz_confusion_{fecha}.png"
+        ConfusionMatrixDisplay.from_predictions(y_test, y_pred)
+        plt.savefig(ruta)
+        plt.close()
+        resultado = {
+            "accuracy": accuracy,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
+            "grafica": ruta.as_posix(),
+        }
+        return resultado, None
+    except (ValueError, TypeError):
+        return None, "Error al evaluar el modelo de clasificación"
+    except Exception:
+        return None, "Error al evaluar el modelo de clasificación"
