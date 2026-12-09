@@ -23,7 +23,7 @@ def cargar_sesion() -> None:
 
 
 try:
-    render = web.template.render("vistas", base="template")
+    render = web.template.render("vistas", base="template", globals={"web": web})
     app = web.application(urls, globals())
     if web.config.get("_session") is None:
         web.config._session = web.session.Session(

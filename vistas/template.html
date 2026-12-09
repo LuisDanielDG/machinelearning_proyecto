@@ -21,6 +21,7 @@ $def with (content)
     <main>
         $if content.get("mensaje"):
             <p role="status">$content.mensaje</p>
+            $ web.ctx.session["mensaje"] = ""
         $:content
     </main>
     <footer>
