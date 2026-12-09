@@ -1,8 +1,15 @@
-from typing import List, Optional, Tuple
+import math
+from datetime import datetime
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
 
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LinearRegression, LogisticRegression
+from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 
@@ -65,3 +72,36 @@ def crear_pipeline(preprocesador: ColumnTransformer, tipo_modelo: str) -> Tuple[
         return None, "Error al crear el pipeline"
     except Exception:
         return None, "Error al crear el pipeline"
+
+
+def evaluar_regresion(pipeline: Pipeline, X_test: pd.DataFrame, y_test: pd.Series) -> Tuple[Optional[Dict[str, object]], Optional[str]]:
+    try:
+        y_pred = pipeline.predict(X_test)
+        mse = mean_squared_error(y_test, y_pred)
+        rmse = math.sqrt(mse)
+        r2 = r2_score(y_test, y_pred)
+        carpeta = Path("static") / "graficas"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        fecha = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        ruta = carpeta / f"regresion_{fecha}.png"
+        plt.figure()
+        plt.scatter(y_test, y_pred)
+        minimo = min(y_test.min(), y_pred.min())
+        maximo = max(y_test.max(), y_pred.max())
+        plt.plot([minimo, maximo], [minimo, maximo], color="red")
+        plt.xlabel("Valores reales")
+        plt.ylabel("Valores predichos")
+        plt.title("Valores reales vs. predichos")
+        plt.savefig(ruta)
+        plt.close()
+        resultado = {
+            "mse": mse,
+            "rmse": rmse,
+            "r2": r2,
+            "grafica": ruta.as_posix(),
+        }
+        return resultado, None
+    except (ValueError, TypeError):
+        return None, "Error al evaluar el modelo de regresión"
+    except Exception:
+        return None, "Error al evaluar el modelo de regresión"
