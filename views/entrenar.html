@@ -1,7 +1,11 @@
-$def with (mensaje, texto_x, columna_y, escalador)
+$def with (mensaje, texto_x, columna_y, escalador, tipo_modelo, resultado, error)
 $var mensaje: $mensaje
 <section>
     <h2>Entrenar</h2>
+    $if error:
+        <p class="error" role="alert">$error</p>
+    $if resultado:
+        <p class="exito" role="status">Modelo entrenado y guardado exitosamente</p>
     <section>
         <h3>Resumen del preprocesamiento</h3>
         <p><strong>Variables independientes (X):</strong> $texto_x</p>
@@ -17,10 +21,16 @@ $var mensaje: $mensaje
             <label for="tipo_modelo">Modelo</label>
             <select id="tipo_modelo" name="tipo_modelo">
                 <optgroup label="Regresión">
-                    <option value="lineal">Regresión Lineal</option>
+                    $if tipo_modelo == "lineal":
+                        <option value="lineal" selected>Regresión Lineal</option>
+                    $else:
+                        <option value="lineal">Regresión Lineal</option>
                 </optgroup>
                 <optgroup label="Clasificación">
-                    <option value="logistica">Regresión Logística</option>
+                    $if tipo_modelo == "logistica":
+                        <option value="logistica" selected>Regresión Logística</option>
+                    $else:
+                        <option value="logistica">Regresión Logística</option>
                 </optgroup>
             </select>
         </fieldset>
@@ -33,4 +43,25 @@ $var mensaje: $mensaje
         </fieldset>
         <button type="submit">Entrenar Modelo</button>
     </form>
+    $if resultado:
+        <section>
+            <h3>Resultados del entrenamiento</h3>
+            $if tipo_modelo == "logistica":
+                <ul>
+                    <li>Accuracy: $round(resultado['accuracy'], 4)</li>
+                    <li>Precision: $round(resultado['precision'], 4)</li>
+                    <li>Recall: $round(resultado['recall'], 4)</li>
+                    <li>F1: $round(resultado['f1'], 4)</li>
+                </ul>
+            $else:
+                <ul>
+                    <li>MSE: $round(resultado['mse'], 4)</li>
+                    <li>RMSE: $round(resultado['rmse'], 4)</li>
+                    <li>R²: $round(resultado['r2'], 4)</li>
+                </ul>
+            <figure>
+                <img src="/$resultado['grafica']" alt="Gráfica del modelo" style="max-width: 100%; height: auto;">
+            </figure>
+            <p><a href="/predecir">Continuar a predicción</a></p>
+        </section>
 </section>
