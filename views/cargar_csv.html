@@ -1,0 +1,15 @@
+$def with (mensaje, error)
+$var mensaje: $mensaje
+<section>
+    <h2>Cargar CSV</h2>
+    $if error:
+        <p class="error" role="alert">$error</p>
+    <form action="/cargar_csv" method="post" enctype="multipart/form-data">
+        <fieldset>
+            <legend>Seleccionar dataset</legend>
+            <label for="archivo">Archivo CSV</label>
+            <input type="file" id="archivo" name="archivo" accept=".csv" required>
+            <button type="submit">Cargar Dataset</button>
+        </fieldset>
+    </form>
+</section>

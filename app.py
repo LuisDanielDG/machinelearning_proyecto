@@ -8,7 +8,7 @@ class Inicio:
 
 urls = (
     "/", "Inicio",
-    "/cargar_csv", "controladores.cargar_csv.CargarCSV",
+    "/cargar_csv", "controllers.cargar_csv.CargarCSV",
     "/explorar_datos", "controladores.explorar_datos.ExplorarDatos",
     "/preprocesar", "controladores.preprocesar.Preprocesar",
     "/entrenar", "controladores.entrenar.Entrenar",
