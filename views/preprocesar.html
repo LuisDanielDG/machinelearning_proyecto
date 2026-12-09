@@ -1,9 +1,11 @@
-$def with (mensaje, columnas, seleccionadas, columna_y_sel, escalador_sel, error)
+$def with (mensaje, columnas, seleccionadas, columna_y_sel, escalador_sel, error, vista_previa, filas_quitadas)
 $var mensaje: $mensaje
 <section>
     <h2>Preprocesar</h2>
     $if error:
         <p class="error" role="alert">$error</p>
+    $if vista_previa:
+        <p class="exito" role="status">Preprocesamiento guardado exitosamente. Se quitaron $filas_quitadas filas con valores nulos.</p>
     <form action="/preprocesar" method="post">
         <fieldset>
             <legend>Variables independientes (X)</legend>
@@ -46,4 +48,26 @@ $var mensaje: $mensaje
         </fieldset>
         <button type="submit">Preprocesar</button>
     </form>
+    $if vista_previa:
+        <section>
+            <h3>Vista previa de los datos transformados</h3>
+            <div>
+                <table>
+                    <thead>
+                        <tr>
+                            $for encabezado in vista_previa["encabezados"]:
+                                <th>$encabezado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        $for fila in vista_previa["filas"]:
+                            <tr>
+                                $for valor in fila:
+                                    <td>$valor</td>
+                            </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><a href="/entrenar">Continuar a entrenamiento</a></p>
+        </section>
 </section>
