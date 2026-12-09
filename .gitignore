@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+static/csv/*.csv
+static/modelos/*.pkl
+static/graficas/*.png
+sessions/*
+!static/csv/.gitkeep
+!static/modelos/.gitkeep
+!static/graficas/.gitkeep
+!sessions/.gitkeep
