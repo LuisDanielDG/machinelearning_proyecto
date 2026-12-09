@@ -1,6 +1,36 @@
-$def with (mensaje)
+$def with (mensaje, texto_x, columna_y, escalador)
 $var mensaje: $mensaje
 <section>
     <h2>Entrenar</h2>
-    <p>en construcción</p>
+    <section>
+        <h3>Resumen del preprocesamiento</h3>
+        <p><strong>Variables independientes (X):</strong> $texto_x</p>
+        <p><strong>Variable objetivo (y):</strong> $columna_y</p>
+        $if escalador == "minmax":
+            <p><strong>Escalado:</strong> Min-Max (MinMaxScaler, [0,1])</p>
+        $else:
+            <p><strong>Escalado:</strong> Estándar (StandardScaler, μ=0, σ=1)</p>
+    </section>
+    <form action="/entrenar" method="post">
+        <fieldset>
+            <legend>Algoritmo</legend>
+            <label for="tipo_modelo">Modelo</label>
+            <select id="tipo_modelo" name="tipo_modelo">
+                <optgroup label="Regresión">
+                    <option value="lineal">Regresión Lineal</option>
+                </optgroup>
+                <optgroup label="Clasificación">
+                    <option value="logistica">Regresión Logística</option>
+                </optgroup>
+            </select>
+        </fieldset>
+        <fieldset>
+            <legend>Parámetros</legend>
+            <label for="porcentaje_prueba">Porcentaje de prueba (%)</label>
+            <input type="number" id="porcentaje_prueba" name="porcentaje_prueba" value="20" min="5" max="50" step="1">
+            <label for="semilla">Semilla</label>
+            <input type="number" id="semilla" name="semilla" value="123" step="1">
+        </fieldset>
+        <button type="submit">Entrenar Modelo</button>
+    </form>
 </section>

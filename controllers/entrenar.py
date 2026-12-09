@@ -9,7 +9,9 @@ class Entrenar:
         if destino:
             raise web.seeother(destino)
         try:
-            pagina = web.ctx.render.entrenar(web.ctx.session.mensaje)
+            sesion = web.ctx.session
+            texto_x = ", ".join(sesion.columnas_x)
+            pagina = web.ctx.render.entrenar(sesion.mensaje, texto_x, sesion.columna_y, sesion.escalador)
             return str(pagina)
         except Exception:
             return "Error al mostrar la página de entrenamiento."
