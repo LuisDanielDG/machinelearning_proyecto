@@ -1,4 +1,4 @@
-$def with (mensaje, texto_x, columna_y, escalador, tipo_modelo, resultado, error)
+$def with (mensaje, texto_x, columna_y, escalador, tipo_modelo, resultado, error, ruta_modelo)
 $var mensaje: $mensaje
 <section>
     <h2>Entrenar</h2>
@@ -63,5 +63,7 @@ $var mensaje: $mensaje
                 <img src="/$resultado['grafica']" alt="Gráfica del modelo" style="max-width: 100%; height: auto;">
             </figure>
             <p><a href="/predecir">Continuar a predicción</a></p>
+            $if ruta_modelo:
+                <p><a href="/$ruta_modelo" download>Descargar modelo (.pkl)</a></p>
         </section>
 </section>

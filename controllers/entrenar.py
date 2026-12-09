@@ -15,7 +15,7 @@ from models.preprocesamiento import construir_preprocesador
 
 def mostrar_pagina(sesion, tipo_modelo: str, resultado, error) -> str:
     texto_x = ", ".join(sesion.columnas_x)
-    pagina = web.ctx.render.entrenar(sesion.mensaje, texto_x, sesion.columna_y, sesion.escalador, tipo_modelo, resultado, error)
+    pagina = web.ctx.render.entrenar(sesion.mensaje, texto_x, sesion.columna_y, sesion.escalador, tipo_modelo, resultado, error, sesion.ruta_modelo)
     return str(pagina)
 
 
