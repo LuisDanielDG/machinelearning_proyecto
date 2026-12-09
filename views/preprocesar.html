@@ -1,6 +1,49 @@
-$def with (mensaje)
+$def with (mensaje, columnas, seleccionadas, columna_y_sel, escalador_sel, error)
 $var mensaje: $mensaje
 <section>
     <h2>Preprocesar</h2>
-    <p>en construcción</p>
+    $if error:
+        <p class="error" role="alert">$error</p>
+    <form action="/preprocesar" method="post">
+        <fieldset>
+            <legend>Variables independientes (X)</legend>
+            $for columna in columnas:
+                <label>
+                    $if columna in seleccionadas:
+                        <input type="checkbox" name="columnas_x" value="$columna" checked>
+                    $else:
+                        <input type="checkbox" name="columnas_x" value="$columna">
+                    $columna
+                </label>
+        </fieldset>
+        <fieldset>
+            <legend>Variable objetivo (y)</legend>
+            <label for="columna_y">Columna</label>
+            <select id="columna_y" name="columna_y">
+                $for columna in columnas:
+                    $if columna == columna_y_sel:
+                        <option value="$columna" selected>$columna</option>
+                    $else:
+                        <option value="$columna">$columna</option>
+            </select>
+        </fieldset>
+        <fieldset>
+            <legend>Escalado</legend>
+            <label>
+                $if escalador_sel == "minmax":
+                    <input type="radio" name="escalador" value="estandar">
+                $else:
+                    <input type="radio" name="escalador" value="estandar" checked>
+                Estándar (StandardScaler, μ=0, σ=1)
+            </label>
+            <label>
+                $if escalador_sel == "minmax":
+                    <input type="radio" name="escalador" value="minmax" checked>
+                $else:
+                    <input type="radio" name="escalador" value="minmax">
+                Min-Max (MinMaxScaler, [0,1])
+            </label>
+        </fieldset>
+        <button type="submit">Preprocesar</button>
+    </form>
 </section>
