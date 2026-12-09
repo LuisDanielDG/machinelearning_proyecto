@@ -1,0 +1,41 @@
+$def with (mensaje, nombre, filas, columnas, resumen, error)
+$var mensaje: $mensaje
+<section>
+    <h2>Explorar datos</h2>
+    $if error:
+        <p class="error" role="alert">$error</p>
+        <p><a href="/cargar_csv">Volver a cargar un CSV</a></p>
+    $else:
+        <p>Archivo: $nombre</p>
+        <p>Filas: $filas | Columnas: $columnas</p>
+        <h3>Resumen estadístico</h3>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Columna</th>
+                        <th>Tipo</th>
+                        <th>No nulos</th>
+                        <th>Media</th>
+                        <th>Desviación estándar</th>
+                        <th>Mínimo</th>
+                        <th>Máximo</th>
+                        <th>Moda</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    $for dato in resumen:
+                        <tr>
+                            <td>$dato['columna']</td>
+                            <td>$dato['tipo']</td>
+                            <td>$dato['no_nulos']</td>
+                            <td>$dato['media']</td>
+                            <td>$dato['desviacion']</td>
+                            <td>$dato['minimo']</td>
+                            <td>$dato['maximo']</td>
+                            <td>$dato['moda']</td>
+                        </tr>
+                </tbody>
+            </table>
+        </div>
+</section>

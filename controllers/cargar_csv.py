@@ -7,7 +7,7 @@ from models.dataset import ERROR_CSV, detectar_y_leer, guardar_archivo, validar_
 
 def mostrar_formulario(error: str = "") -> str:
     try:
-        plantilla = web.template.frender("vistas/template.html", globals={"web": web})
+        plantilla = web.template.frender("views/template.html", globals={"web": web})
         render = web.template.render("views", base=plantilla)
         return str(render.cargar_csv(web.ctx.session.mensaje, error))
     except Exception:

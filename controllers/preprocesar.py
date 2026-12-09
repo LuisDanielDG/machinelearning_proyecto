@@ -1,6 +1,6 @@
 import web
 
-from modelo.etapas import verificar_etapa
+from models.etapas import verificar_etapa
 
 
 class Preprocesar:

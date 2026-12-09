@@ -9,10 +9,10 @@ class Inicio:
 urls = (
     "/", "Inicio",
     "/cargar_csv", "controllers.cargar_csv.CargarCSV",
-    "/explorar_datos", "controladores.explorar_datos.ExplorarDatos",
-    "/preprocesar", "controladores.preprocesar.Preprocesar",
-    "/entrenar", "controladores.entrenar.Entrenar",
-    "/predecir", "controladores.predecir.Predecir",
+    "/explorar_datos", "controllers.explorar_datos.ExplorarDatos",
+    "/preprocesar", "controllers.preprocesar.Preprocesar",
+    "/entrenar", "controllers.entrenar.Entrenar",
+    "/predecir", "controllers.predecir.Predecir",
 )
 
 
@@ -23,7 +23,7 @@ def cargar_sesion() -> None:
 
 
 try:
-    render = web.template.render("vistas", base="template", globals={"web": web})
+    render = web.template.render("views", base="template", globals={"web": web})
     app = web.application(urls, globals())
     if web.config.get("_session") is None:
         web.config._session = web.session.Session(
