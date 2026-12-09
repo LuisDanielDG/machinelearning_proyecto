@@ -1,4 +1,4 @@
-$def with (mensaje, nombre, filas, columnas, resumen, error)
+$def with (mensaje, nombre, filas, columnas, resumen, registros, error)
 $var mensaje: $mensaje
 <section>
     <h2>Explorar datos</h2>
@@ -34,6 +34,24 @@ $var mensaje: $mensaje
                             <td>$dato['minimo']</td>
                             <td>$dato['maximo']</td>
                             <td>$dato['moda']</td>
+                        </tr>
+                </tbody>
+            </table>
+        </div>
+        <h3>Primeros 5 registros</h3>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        $for encabezado in registros['encabezados']:
+                            <th>$encabezado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    $for fila in registros['filas']:
+                        <tr>
+                            $for valor in fila:
+                                <td>$valor</td>
                         </tr>
                 </tbody>
             </table>

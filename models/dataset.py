@@ -108,3 +108,25 @@ def resumen_estadistico(df: pd.DataFrame) -> Tuple[Optional[List[Dict]], Optiona
         return None, "Error al calcular el resumen estadístico"
     except Exception:
         return None, "Error al calcular el resumen estadístico"
+
+
+def primeros_registros(df: pd.DataFrame) -> Tuple[Optional[Dict], Optional[str]]:
+    try:
+        encabezados = []
+        for columna in df.columns:
+            encabezados.append(str(columna))
+        filas = []
+        for _, registro in df.head(5).iterrows():
+            fila = []
+            for columna in df.columns:
+                valor = registro[columna]
+                if pd.isna(valor):
+                    fila.append("-")
+                else:
+                    fila.append(valor)
+            filas.append(fila)
+        return {"encabezados": encabezados, "filas": filas}, None
+    except (ValueError, KeyError):
+        return None, "Error al obtener los primeros registros"
+    except Exception:
+        return None, "Error al obtener los primeros registros"
