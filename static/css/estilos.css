@@ -1,0 +1,71 @@
+body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 16px;
+    background: white;
+    color: #222;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+a {
+    color: #0056b3;
+}
+
+main {
+    margin: 24px 0;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+}
+
+input, select {
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+}
+
+button {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: #0056b3;
+    color: white;
+    border: 1px solid #0056b3;
+    cursor: pointer;
+}
+
+.error {
+    color: #b00000;
+}
+
+.exito {
+    color: #176b28;
+}
+
+footer {
+    border-top: 1px solid #ccc;
+    color: #444;
+}

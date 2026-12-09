@@ -1,0 +1,30 @@
+$def with (content)
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Proyecto Final de Fundamentos de IA</title>
+    <link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>Proyecto Final de Fundamentos de IA</h1>
+        <nav>
+            <a href="/cargar_csv">Cargar CSV</a>
+            <a href="/explorar_datos">Explorar</a>
+            <a href="/preprocesar">Preprocesar</a>
+            <a href="/entrenar">Entrenar</a>
+            <a href="/predecir">Predecir</a>
+        </nav>
+    </header>
+    <main>
+        $if content.get("mensaje"):
+            <p role="status">$content.mensaje</p>
+        $:content
+    </main>
+    <footer>
+        <p>Proyecto escolar de Fundamentos de IA</p>
+    </footer>
+</body>
+</html>
