@@ -3,6 +3,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
+import joblib
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -141,3 +142,17 @@ def evaluar_clasificacion(pipeline: Pipeline, X_test: pd.DataFrame, y_test: pd.S
         return None, "Error al evaluar el modelo de clasificación"
     except Exception:
         return None, "Error al evaluar el modelo de clasificación"
+
+
+def guardar_pipeline(pipeline: Pipeline) -> Tuple[Optional[str], Optional[str]]:
+    try:
+        carpeta = Path("static") / "modelos"
+        carpeta.mkdir(parents=True, exist_ok=True)
+        fecha = datetime.now().strftime("%Y%m%d_%H%M%S")
+        ruta = carpeta / f"modelo_{fecha}.pkl"
+        joblib.dump(pipeline, ruta)
+        return ruta.as_posix(), None
+    except (OSError, ValueError):
+        return None, "Error al guardar el modelo"
+    except Exception:
+        return None, "Error al guardar el modelo"
