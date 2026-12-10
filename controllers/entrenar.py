@@ -1,3 +1,5 @@
+from typing import Dict, Optional
+
 import web
 
 from models.dataset import leer_csv
@@ -13,7 +15,7 @@ from models.etapas import verificar_etapa
 from models.preprocesamiento import construir_preprocesador
 
 
-def mostrar_pagina(sesion, tipo_modelo: str, resultado, error) -> str:
+def mostrar_pagina(sesion: Dict, tipo_modelo: str, resultado: Optional[Dict], error: str) -> str:
     texto_x = ", ".join(sesion.columnas_x)
     pagina = web.ctx.render.entrenar(sesion.mensaje, texto_x, sesion.columna_y, sesion.escalador, tipo_modelo, resultado, error, sesion.ruta_modelo)
     return str(pagina)

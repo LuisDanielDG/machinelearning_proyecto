@@ -1,10 +1,12 @@
+from typing import Dict, List, Optional
+
 import web
 
 from models.etapas import verificar_etapa
 from models.prediccion import cargar_pipeline, construir_campos, predecir
 
 
-def mostrar_pagina(sesion, campos, valores, resultado, error) -> str:
+def mostrar_pagina(sesion: Dict, campos: List[Dict], valores: Dict, resultado: Optional[Dict], error: str) -> str:
     for campo in campos:
         campo["valor"] = valores.get(campo["nombre"], "")
     pagina = web.ctx.render.predecir(sesion.mensaje, campos, resultado, sesion.tipo_modelo, error)

@@ -1,5 +1,6 @@
 from typing import List
 
+import pandas as pd
 import web
 
 from models.dataset import ERROR_CSV, leer_csv
@@ -18,11 +19,14 @@ ERROR_SELECCION = "Debe seleccionar al menos una variable independiente (X) y un
 ERROR_Y_EN_X = "La variable objetivo (y) no puede estar dentro de las variables independientes (X)"
 
 
-def listar_columnas(df) -> List[str]:
-    columnas = []
-    for columna in df.columns:
-        columnas.append(str(columna))
-    return columnas
+def listar_columnas(df: pd.DataFrame) -> List[str]:
+    try:
+        columnas = []
+        for columna in df.columns:
+            columnas.append(str(columna))
+        return columnas
+    except Exception:
+        return []
 
 
 class Preprocesar:
