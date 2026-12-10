@@ -8,6 +8,10 @@ body {
     line-height: 1.5;
 }
 
+header {
+    border-bottom: 1px solid #ccc;
+}
+
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -22,6 +26,46 @@ main {
     margin: 24px 0;
 }
 
+form {
+    margin-top: 16px;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    padding: 12px;
+}
+
+legend {
+    padding: 0 4px;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    box-sizing: border-box;
+    padding: 6px;
+    border: 1px solid #999;
+    background: white;
+    color: #222;
+}
+
+button {
+    margin-top: 16px;
+    padding: 8px 12px;
+    background: #0056b3;
+    color: white;
+    border: 1px solid #0056b3;
+    cursor: pointer;
+}
+
 .tabla-contenedor {
     overflow-x: auto;
 }
@@ -31,30 +75,15 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     border: 1px solid #ccc;
     padding: 8px;
     text-align: left;
 }
 
-label {
-    display: block;
-    margin-top: 12px;
-}
-
-input, select {
-    max-width: 100%;
-    box-sizing: border-box;
-    padding: 6px;
-}
-
-button {
-    margin-top: 12px;
-    padding: 8px 12px;
-    background: #0056b3;
-    color: white;
-    border: 1px solid #0056b3;
-    cursor: pointer;
+th {
+    background: #eeeeee;
 }
 
 .error {
@@ -65,7 +94,25 @@ button {
     color: #176b28;
 }
 
+.resultado {
+    border: 1px solid #999;
+    padding: 12px;
+    margin-top: 16px;
+}
+
 footer {
     border-top: 1px solid #ccc;
     color: #444;
+}
+
+@media (max-width: 600px) {
+    nav {
+        display: block;
+    }
+
+    input,
+    select {
+        width: 100%;
+        max-width: none;
+    }
 }

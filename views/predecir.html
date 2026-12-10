@@ -7,7 +7,7 @@ $var mensaje: $mensaje
         <p><a href="/entrenar">Volver a entrenar</a></p>
     $else:
         $if resultado:
-            <section>
+            <section class="resultado">
                 <h3>Resultado</h3>
                 $if tipo_modelo == "logistica":
                     <p class="exito">Clase predicha: $resultado['prediccion']</p>
