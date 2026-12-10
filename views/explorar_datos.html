@@ -9,7 +9,7 @@ $var mensaje: $mensaje
         <p>Archivo: $nombre</p>
         <p>Filas: $filas | Columnas: $columnas</p>
         <h3>Resumen estadístico</h3>
-        <div style="overflow-x: auto;">
+        <div class="tabla-contenedor">
             <table>
                 <thead>
                     <tr>
@@ -39,7 +39,7 @@ $var mensaje: $mensaje
             </table>
         </div>
         <h3>Primeros 5 registros</h3>
-        <div style="overflow-x: auto;">
+        <div class="tabla-contenedor">
             <table>
                 <thead>
                     <tr>
@@ -58,11 +58,11 @@ $var mensaje: $mensaje
         </div>
         <h3>Gráficas exploratorias</h3>
         $if graficas:
-            <div>
+            <div class="graficas-contenedor">
                 $for grafica in graficas:
                     <figure>
                         <figcaption>$grafica['titulo']</figcaption>
-                        <img src="/$grafica['ruta']" alt="$grafica['titulo']" style="max-width: 100%; height: auto;">
+                        <img src="/$grafica['ruta']" alt="$grafica['titulo']">
                     </figure>
             </div>
         $else:

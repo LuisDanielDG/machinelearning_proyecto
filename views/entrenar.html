@@ -59,9 +59,11 @@ $var mensaje: $mensaje
                     <li>RMSE: $round(resultado['rmse'], 4)</li>
                     <li>R²: $round(resultado['r2'], 4)</li>
                 </ul>
-            <figure>
-                <img src="/$resultado['grafica']" alt="Gráfica del modelo" style="max-width: 100%; height: auto;">
-            </figure>
+            <div class="graficas-contenedor">
+                <figure>
+                    <img src="/$resultado['grafica']" alt="Gráfica del modelo">
+                </figure>
+            </div>
             <p><a href="/predecir">Continuar a predicción</a></p>
             $if ruta_modelo:
                 <p><a href="/$ruta_modelo" download>Descargar modelo (.pkl)</a></p>
